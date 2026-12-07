@@ -479,8 +479,4 @@ ${lis ? `<ul class="kwic">${lis}</ul>` : ''}${total > shown && shown ? `<p class
     if (location.search) search(false);
   });
   syncDateMode();
-
-  // 各指令のページの「関係の種類について」（#rel-help）から来たら、その説明を開く
-  const help = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (help && help.tagName === 'DETAILS') { help.open = true; help.scrollIntoView(); }
 })();

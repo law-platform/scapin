@@ -46,11 +46,20 @@
   const target = location.hash && document.getElementById(location.hash.slice(1));
   const first = (target && target.querySelector('mark')) || root.querySelector('mark');
   if (first) first.scrollIntoView({ block: 'center' });
+  // 強調した語があれば、右上の「Highlight search terms」を出す（押すと強調を消す・戻す）
+  const btn = document.querySelector('.toolbar [data-action="highlight"]');
+  if (!first || !btn) return;
+  btn.hidden = false;
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    root.classList.toggle('no-hl', !on);
+  });
 })();
 
 // 原本画像ビューア：国立国会図書館デジタルコレクションの IIIF 画像を本文の横（狭い画面では下）に表示する
 //   各カードの data-pid / data-frame が資料とコマを指す。コマの一覧は IIIF のマニフェストから取る
-//   カードの「Original →」で開く。開いた状態は記憶しない（頁を移ると閉じた状態から始まる。arthis と同じ）
+//   本文の右上の「Images of the original」で開く・閉じる。開いた状態は記憶しない（頁を移ると閉じた状態から始まる。arthis と同じ）
 (() => {
   const OSD_URL = 'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/5.0.1/openseadragon.min.js';
   const card = document.querySelector('.part[data-pid]');
@@ -140,15 +149,19 @@
     osd.open(images[frame - 1]);
   }
 
+  const toggle = document.querySelector('.toolbar [data-action="viewer"]');
+
   function open(n) {
     panel.hidden = false;
     document.body.classList.add('viewer-open');
+    toggle?.setAttribute('aria-pressed', 'true');
     show(n ?? frame);
   }
 
   function close() {
     panel.hidden = true;
     document.body.classList.remove('viewer-open');
+    toggle?.setAttribute('aria-pressed', 'false');
   }
 
   // ── 操作 ──
@@ -166,12 +179,9 @@
     }
   });
 
-  document.addEventListener('click', (e) => {
-    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const src = e.target.closest('.part .source');
-    if (!src) return;
-    e.preventDefault();
-    open(startFrame);
+  toggle?.addEventListener('click', () => {
+    if (panel.hidden) open(startFrame);
+    else close();
   });
 
 })();

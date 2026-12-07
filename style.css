@@ -43,16 +43,6 @@
 }
 .search-row input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 .search-row input::-webkit-search-cancel-button { display: none; }
-.search-row button {
-  font: inherit;
-  width: 44px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--muted);
-  cursor: pointer;
-}
-.search-row button:hover { background: #f3f4f6; }
 
 
 /* ── 詳細検索 ── */
@@ -110,6 +100,18 @@
   cursor: pointer;
 }
 #fsubmit:hover { background: #1d4ed8; }
+/* Clear と Search は右下に並べる（caseda と同じ） */
+.foot-buttons { display: flex; gap: 8px; margin-left: auto; }
+#fclear {
+  font: inherit;
+  padding: 6px 16px;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#fclear:hover { background: #f3f4f6; }
 /* 検索の書き方・略号一覧・関係 SCAPIN の見方（折りたたみ） */
 .help { margin-top: 6px; line-height: 1.7; }
 .help h4 { margin: 8px 0 2px; font-size: 0.8125rem; font-weight: 500; color: var(--ink); }
@@ -124,6 +126,15 @@
 .legend th { font-weight: 500; white-space: nowrap; }
 .legend td { color: var(--muted); }
 .legend tr.sub th { padding-left: 1.5em; font-weight: 400; }
+/* 検索欄の下の、About ページの節へのリンク */
+.help-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; font-size: 0.8125rem; }
+.help-links a { color: var(--accent); text-decoration: none; }
+.help-links a:hover { text-decoration: underline; }
+/* About ページ（検索の書き方・略号一覧・関係 SCAPIN の見方。もとは検索ページの折りたたみ） */
+.about { font-size: 0.875rem; line-height: 1.8; }
+.about > p { margin: 0 0 8px; }
+.about h2 { margin: 24px 0 4px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 1rem; font-weight: 700; scroll-margin-top: 16px; }
+.about .legend { margin-top: 0; }
 .rel-help { margin-top: 8px; color: var(--ink); line-height: 1.7; }
 .rel-help p { margin: 0 0 6px; color: var(--muted); }
 .rel-help dl { margin: 0; }
@@ -238,10 +249,29 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .pager small { display: block; color: var(--muted); font-size: 0.75rem; }
 .pager .next { text-align: right; margin-left: auto; }
 
-/* ── 個別ページの見出しまわり（juridic の docs/*.html と同じ） ── */
-.doc-back { margin: 0 0 8px; font-size: 0.875rem; }
-.doc-back a { color: var(--accent); text-decoration: none; }
-.doc-back a:hover { text-decoration: underline; }
+/* ── 個別ページの見出しまわり（caseda と同じ） ── */
+/* サイト名: ふだんは見出しのまま。マウスを載せると青くなり、押せることが分かる（検索ページと個別ページで同じ） */
+.site-title a { transition: color .15s; }
+.site-title a:hover { color: var(--accent); }
+/* 表示の切り替え（本文のカードの外、右上）。オンのときは青地に ✓ */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+.toolbar:not(:has(.tool:not([hidden]))) { display: none; }
+.tool {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 4px 12px;
+  color: #374151;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.tool:hover { background: #f3f4f6; }
+.tool[hidden] { display: none; }
+.tool[aria-pressed=true] { background: var(--accent-soft); border-color: #bfdbfe; color: #1d4ed8; }
+.tool[aria-pressed=true]::before { content: "✓ "; }
+.no-hl mark { background: none; padding: 0; }
 
 .doc-toc {
   background: var(--card-bg);
@@ -317,6 +347,9 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 }
 
 /* ── 法律情報基盤（law-platform.jp）と同じヘッダー・フッター ── */
+/* 「本文へ移動」: ふだんは画面の外に置き、キーボードで選んだときだけ左上に出す（caseda と同じ） */
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; border-radius: 6px; z-index: 60; }
+.skip:focus { left: 8px; }
 .lp-header { background-color: #002060; }
 .lp-header-inner {
   display: flex;
@@ -340,6 +373,10 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .lp-header .lp-title a,
 .lp-header .lp-subtitle a { color: white; text-decoration: none; }
 
+/* ヘッダーの右のリンク（About。caseda と同じ） */
+.lp-nav { margin-left: auto; display: flex; align-items: center; padding: 0 1rem; font-size: 0.875rem; white-space: nowrap; }
+.lp-nav a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+.lp-nav a:hover { color: #fff; }
 .lp-footer {
   margin-top: 3rem;
   padding: 10px;

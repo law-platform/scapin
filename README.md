@@ -9,8 +9,9 @@ SCAPIN の本文のデータは、佐野智也『SCAPIN』（名古屋大学、2
 ## 構成
 
 ```
-index.html            検索ページ（本文の全文検索と、SCAPIN No.・Date・Subject・File No.・Department の詳細検索。検索の書き方・略号一覧・関係 SCAPIN の見方は折りたたみで載せる）
-doc/<指令>.html       各指令の本文と関係 SCAPIN。カードの「Original →」から原本画像を本文の横に並べて表示する（開いた状態は記憶しない）
+index.html            検索ページ（本文の全文検索と、SCAPIN No.・Date・Subject・File No.・Department の詳細検索。検索欄の下に About の各節へのリンク）
+about.html            About（サイトの説明・データの出典と、検索の書き方・略号一覧・関係 SCAPIN の見方。ヘッダーの右の About から開く）
+doc/<指令>.html       各指令の本文と関係 SCAPIN。本文の右上の切り替え「Images of the original」で原本画像を本文の横に並べて表示する（開いた状態は記憶しない）。検索から開いたときは「Highlight search terms」で検索語の強調を消す・戻す
 style.css             見た目（明治法典編纂議事録 arthis・明治法律辞書検索 juridic と共通の作り）
 query.js              検索語の解釈と照合（検索ページと各指令のページで共通）
 search.js             検索ページの処理
